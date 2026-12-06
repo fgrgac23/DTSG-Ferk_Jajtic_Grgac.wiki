@@ -34,7 +34,7 @@ Stanje na dan 6. 12. 2026.
 | Broj korijenskih commitova | 1 | 1 | 9 |
 | Najveći broj roditelja jednog commita | 1 | 2 | 10 |
 | Broj različitih autora | 1 | 875 | 2.762 |
-| Razdoblje | od 11/2026. | 2010. – 2026. | 2005. – 2026. |
+| Razdoblje | od 11/2026. | 2010. - 2026. | 2005. - 2026. |
 
 Naš repozitorij je zasad linearan. Kako budemo radili u granama i spajali ih, postat će pravi DAG, pa ćemo statistiku ažurirati.
 
