@@ -94,3 +94,89 @@ HEAD je ime trenutne grane (ili izravno neki commit).
 
 Grana nije niz commitova već pokazivač na jedan commit. Npr., R(main) = C znači da grana main pokazuje na C, a njezina je povijest skup Anc(C).
 
+# 7. Git operacije kao transformacije grafa
+
+Neka je x commit na koji pokazuje trenutna grana. Oznaka V' (oznaka je ustvari crtica) predstavlja stanje nakon provedene operacije.
+
+## 7.1 Osnovne operacije
+
+Commit dodaje novi vrh c i brid prema dosadašnjem commitu. Trenutna se grana pomiče na c:
+
+ V' = V U {c} , E' = E U {(c, x)}
+
+
+**Branch** dodaje novu referencu, R'(feature) = x. Skupovi V i E se ne mijenjaju.
+
+**Clone** kopira skup objekata udaljenog repozitorija, a njegove grane sprema kao udaljene grane. Dalje kreira lokalnu granu koja pokazuje na isti commit.
+
+**Fetch** dodaje objekte udaljenog repozitorija koje fale i ažurira samo udaljene grane:
+
+$$O' = O \cup O_u$$
+
+
+
+gdje je $O_u$ skup objekata dostupnih iz preuzetih grana. Unija je dobro definirana zahvaljujući sažetcima jer isti identifikator u oba repozitorija znači isti objekt.
+
+**Pull** je kompozicija fetcha i mergea.
+
+Nijedna od tih operacija ne uklanja i ne mijenja postojeće vrhove i bridove. Isto vrijedi i za operacije u nastavku. Događa se to da graf samo raste, a reference se pomiču.
+
+## 7.2 Trosmjerno spajanje
+
+Snimku commita c shvaćamo kao funkciju $S_c$ koja putanji datoteke pridružuje njezin sadržaj ili $\bot$ ako datoteka ne postoji. Za jednu datoteku neka je z sadržaj u zajedničkom pretku, n sadržaj u našoj, a t u tuđoj verziji:
+
+```math
+\mathrm{spoj}(z, n, t) =
+\begin{cases}
+n, & n = t \\
+t, & n = z \\
+n, & t = z \\
+\text{konflikt}, & \text{inače}
+\end{cases}
+```
+
+Ako je datoteku mijenjala samo jedna strana, uzima se njezina verzija. Ako su je obje strane promijenile različito, nastaje konflikt. Git u tom slučaju isto načelo pokušava primijeniti i na dijelove datoteke.
+
+Sa $\mathrm{spoj}(S_z, S_n, S_t)$ označavamo primjenu pravila na sve datoteke.
+
+## 7.3 Merge
+
+Spajamo commit y u trenutnu granu koja pokazuje na x:
+
+1) Ako je y⪯x nema se što spojiti.
+2) Ako je x⪯y grana se samo pomakne na y. Novi commit ne nastaje.
+3. Inače odaberemo z  \mathrm{MB}(x, y)$ i stvorimo merge commit $m$ sa snimkom $S_m = \mathrm{spoj}(S_z, S_x, S_y)$:
+
+V' = V U { m }, E' = E U {(m, x), (m, y)}
+
+
+Ovdje se vidi zašto je merge-base važan: bez zajedničkog pretka $z$ ne bismo znali koja je strana mijenjala datoteku.
+
+Ako skup $\mathrm{MB}(x, y)$ ima više elemenata, Git ih prvo međusobno spoji u privremeni zajednički predak. Mini-git pojednostavljeno uzima onaj s najmanjim identifikatorom, pa se tada rezultat može razlikovati od Gitova.
+
+## 7.4 Cherry-pick
+
+Commit c s roditeljem p prenosimo na trenutnu granu. Nastaje novi commit c' s roditeljem x:
+
+```math
+S_{c'} = \mathrm{spoj}(S_p, S_x, S_c), \qquad E' = E \cup \{ (c', x) \}
+```
+
+Ulogu zajedničkog pretka ima roditelj p. Zato se prenosi promjena koju je uveo c. Commit c ostaje gdje je bio dok između c' i c ne postoji brid.
+
+## 7.5 Rebase
+
+Granu koja pokazuje na y prenosimo na commit x. Prenose se commitovi koji su u povijesti od y, ali ne i u povijesti od x:
+
+L = Anc(y) \ Anc(x)
+
+
+Iz L izostavimo merge commitove dok ostale poredamo od najstarijeg prema najnovijem te trebamo na svaki redom primjenjivati cherry-pick. Počinjemo od od x. Na kraju se grana pomakne na zadnju kopiju.
+
+Za primjer napravimo da granu s commitovima D i E prenosimo na C:
+
+ 
+<img width="776" height="260" alt="image" src="https://github.com/user-attachments/assets/6b5760ac-e60c-4975-9ff9-d23766ad74cd" />
+
+
+Commitovi D' i E' imaju različite roditelje od D i E. Stoga po drugoj posljedici (prethodno opisanoj) imaju i nove identifikatore. Stari commitovi ostaju u skupu O, ali na njih više ne pokazuje ta grana. Zato se kaže da rebase prepisuje povijest jer zapravo stvara novu, a staru ostavlja bez reference.
