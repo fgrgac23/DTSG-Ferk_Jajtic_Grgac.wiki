@@ -5,3 +5,5 @@
 - [[Podaci]]
 
 **Faza 2**
+- [[Matematički model]]
+- [[Algoritam]]
