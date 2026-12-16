@@ -4,19 +4,18 @@ Git repozitorij modeliramo kao usmjereni graf: G = (V,E) pri čemu je V skup svi
 Svaki commit je snimka projekta u određenom trenutku razvoja.  
 
 ## 1.1 Roditelji
-Za svaki commit a ∈ V definaramo skup njegovih roditelja: **P(a) = { u ∈ V | (u,a) ∈ E}**. Bridovi su usmjereni od roditelja prema djetetu, zbog toga u prethodnoj definiciji imamo (u,a) ∈ E, u je dijete od a. Ovakva orijentacija olakšava prikaz razvoja projekta jer bridovi pokazuju smjer napredovanja povijesti.
+Za svaki commit a ∈ V definaramo skup njegovih roditelja: **P(a) = { u ∈ V | (u,a) ∈ E}**. Bridovi su usmjereni od djeteta prema roditelju, pa (a, u) ∈ E znači da je u roditelj od a. Takva orijentacija odgovara načinu na koji Git sprema podatke, svaki commit sadrži identifikatore svojih roditelja, dok roditelj ne zna za svoju djecu.
 
-Ukoliko commit ima 0 roditelja onda je on korijenski commit. Commit s 1 roditeljem je standardni (obični) commit. Commit s 2 ili više roditelja se naziva merge commit.
+Ukoliko commit ima **0 **roditelja onda je on **korijenski **commit. Commit s **1 **roditeljem je standardni, odnosno **obični **commit. Commit s **2 ili više** roditelja se naziva **merge** commit.
 
 ## 1.2 Vrsta grafa
 Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To znači da ne postoji put koji iz nekog commita vodi natrag do njega samoga.
 
 **∀v∈V:(v,v)∉E+**
 
-**∀v∈V:(v,v)∈/E+**
-
 pri čemu je E+ tranzitivno zatvorenje relacije bridova.
 
+Razlog je način nastanka commitova. Identifikator commita računa se iz sadržaja koji uključuje identifikatore roditelja, pa roditelji moraju postojati prije djeteta. Svaki brid zato vodi od kasnije nastalog prema ranije nastalom commitu i prateći bridove ne možemo se vratiti na početak.
 Zato Git povijest možemo modelirati kao **DAG** **(Directed Acyclic Graph)**.
 
 # 2. Relacija predaka
@@ -42,3 +41,18 @@ Za svaki commit v definiramo skup predaka: **Anc(v) = {u∈V∣u⪯v}**
 Ako imamo sljedeće povezanosti: A -> B -> C i B -> D, prema prethodno definiranoj relaciji predaka vrijedi da je skup predaka Anc(D)= {A,B,D}
 
 Ova definicija nam je važna za operacije poput mergea. Razlog tome je što nam omogućuje pronalazak zajedničkih predaka dviju grana.
+
+# 4. Zajednički preci i merge-base
+Za dva commita x i y definiramo skup zajedničkih predaka:
+**CA(x,y)=Anc(x) ∩ Anc(y)**
+
+**CA(x,y)=Anc(x) ∩ Anc(y)**
+
+Međutim, Git ne koristi bilo kojeg zajedničkog pretka, nego traži najbolje zajedničke pretke, odnosno one koji nisu preci nekog drugog zajedničkog pretka.
+
+Definiramo skup najboljih zajedničkih predaka:
+**MB(x,y)={v∈CA(x,y)∣∄w∈CA(x,y):v≺w}**
+gdje v≺w znači da je v strogi predak od w.
+ 
+To su maksimalni elementi skupa zajedničkih predaka s obzirom na relaciju ⪯. U prethodnom primjeru je{CA}(C, D) = {A, B} i i MB(C, D) ={B}.
+
