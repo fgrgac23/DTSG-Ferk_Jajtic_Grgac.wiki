@@ -16,4 +16,4 @@ Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To
 
 pri čemu je E+ tranzitivno zatvorenje relacije bridova.
 
-Zato Git povijest možemo modelirati kao **DAG ****(Directed Acyclic Graph)**.
+Zato Git povijest možemo modelirati kao **DAG ** **(Directed Acyclic Graph)**.
