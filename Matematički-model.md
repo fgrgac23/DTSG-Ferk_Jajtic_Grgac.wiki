@@ -36,4 +36,8 @@ Ako je x predak od y,  y predak od  z, onda je x predak od z.
  
 Relacija predaka zadovoljava refleksivnost, antisimetričnost i tranzitivnost pa je stoga to **relacija parcijalnog uređaja**.
 
+ # 3. Skup predaka
+Za svaki commit v definiramo skup predaka: **Anc(v) = {u∈V∣u⪯v}**
 
+Ako imamo sljedeće povezanosti: A -> B -> C i B -> D, prema prethodno definiranoj relaciji predaka vrijedi da je skup predaka Anc(D)= {A,B,D}
+Ova definicija nam je važna za operacije poput mergea. Razlog tome je što nam omogućuje pronalazak zajedničkih predaka dviju grana.
