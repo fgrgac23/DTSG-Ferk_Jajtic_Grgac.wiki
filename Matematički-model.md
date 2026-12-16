@@ -6,7 +6,7 @@ Svaki commit je snimka projekta u određenom trenutku razvoja.
 ## 1.1 Roditelji
 Za svaki commit a ∈ V definaramo skup njegovih roditelja: **P(a) = { u ∈ V | (u,a) ∈ E}**. Bridovi su usmjereni od djeteta prema roditelju, pa (a, u) ∈ E znači da je u roditelj od a. Takva orijentacija odgovara načinu na koji Git sprema podatke, svaki commit sadrži identifikatore svojih roditelja, dok roditelj ne zna za svoju djecu.
 
-Ukoliko commit ima **0 **roditelja onda je on **korijenski **commit. Commit s **1 **roditeljem je standardni, odnosno **obični **commit. Commit s **2 ili više** roditelja se naziva **merge** commit.
+Ukoliko commit ima **0** roditelja onda je on **korijenski** commit. Commit s **1** roditeljem je standardni, odnosno **obični** commit. Commit s **2 ili više** roditelja se naziva **merge** commit.
 
 ## 1.2 Vrsta grafa
 Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To znači da ne postoji put koji iz nekog commita vodi natrag do njega samoga.
