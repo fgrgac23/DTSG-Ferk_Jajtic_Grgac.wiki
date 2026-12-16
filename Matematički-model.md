@@ -73,7 +73,7 @@ Identifikator objekta o je sažetak njegova zapisa koji osim sadržaja uključuj
 
  id(o) = H(zapis(o))
 
-## 5.3 Merkle DAG i integritet povijesti
+## 5.2 Merkle DAG i integritet povijesti
 
 Commit sadrži identifikator treea i identifikatore roditelja, a tree identifikatore datoteka i poddirektorija. Identifikator svakog objekta tako ovisi o svemu što se iz tog objekta može dosegnuti. Takav se graf naziva Merkle DAG.
 
