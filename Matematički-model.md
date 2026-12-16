@@ -12,6 +12,7 @@ Ukoliko commit ima 0 roditelja onda je on korijenski commit. Commit s 1 roditelj
 Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To znači da ne postoji put koji iz nekog commita vodi natrag do njega samoga.
 
 ∀v∈V:(v,v)∉E+
+
 ∀v∈V:(v,v)∈/E+
 
 pri čemu je E+ tranzitivno zatvorenje relacije bridova.
