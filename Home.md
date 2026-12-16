@@ -7,7 +7,7 @@ Projektni zadatak na temu **Distribuirani sustav za kontrolu programskog koda**.
 
 ## Ukratko o projektu
 
-Git repozitorij možemo promatrati kao matematičku strukturu. Naime, git repouitorij je usmjereni aciklički graf (DAG) commitova u kojem se svaki čvor imenuje kriptografskim sažetkom svog sadržaja i sažetcima svojih roditelja. Takva se struktura naziva Merkle DAG.
+Git repozitorij možemo promatrati kao matematičku strukturu. Naime, git repozitorij je usmjereni aciklički graf (DAG) commitova u kojem se svaki čvor imenuje kriptografskim sažetkom svog sadržaja i sažetcima svojih roditelja. Takva se struktura naziva Merkle DAG.
 
 U projektu izrađujemo:
 
