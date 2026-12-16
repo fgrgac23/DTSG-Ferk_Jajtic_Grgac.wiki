@@ -84,3 +84,13 @@ Teorem 1. Ako dva commita imaju isti identifikator, a među promatranim objektim
 Postoje i dvije posljedice. Promjena bilo kojeg commita mijenja njegov identifikator, a time i identifikatore svih njegovih potomaka. Tko zna identifikator zadnjeg commita, može otkriti svaku izmjenu povijesti. Sažetak pritom ne sprječava izmjenu, nego je čini vidljivom.
 
 Druga posljedica je da postojećem commitu ne možemo promijeniti roditelja. Roditelj je dio zapisa, pa s drugim roditeljem nastaje novi commit s novim identifikatorom.
+
+# 6. Model repozitorija
+Repozitorij modeliramo kao uređenu trojku Repozitorij = (O, R, HEAD). 
+
+O je konačan skup svih objekata. Commitovi iz O čine skup vrhova V, a njihovi zapisi određuju bridove E. Zato je graf G određen skupom O.
+R: N -> V je funkcija koja imenu reference iz skupa N pridružuje commit. Reference su grane, oznake i udaljene grane.
+HEAD je ime trenutne grane (ili izravno neki commit).
+
+Grana nije niz commitova već pokazivač na jedan commit. Npr., R(main) = C znači da grana main pokazuje na C, a njezina je povijest skup Anc(C).
+
