@@ -72,3 +72,15 @@ Git objekti su blob, tree, commit i tag. Blob predstavlja sadržaj jedne datotek
 Identifikator objekta o je sažetak njegova zapisa koji osim sadržaja uključuje vrstu i duljinu objekta:
 
  id(o) = H(zapis(o))
+
+## 5.3 Merkle DAG i integritet povijesti
+
+Commit sadrži identifikator treea i identifikatore roditelja, a tree identifikatore datoteka i poddirektorija. Identifikator svakog objekta tako ovisi o svemu što se iz tog objekta može dosegnuti. Takav se graf naziva Merkle DAG.
+
+Teorem 1. Ako dva commita imaju isti identifikator, a među promatranim objektima nema kolizija, tada su im jednaki i sadržaj i cijela povijest.
+
+ Teorem, odnosno tvrdnju 1 možemo dokazati/objasniti na sljedeći način. Iz jednakih identifikatora i odsutnosti kolizija slijedi da su zapisi jednaki. Jednaki su stoga i identifikatori treea i roditelja koje ti zapisi sadrže. Isti zaključak primijenimo na te objekte, pa na njihove i tako dalje. Graf je konačan i acikličan, pa postupak završava. 
+
+Postoje i dvije posljedice. Promjena bilo kojeg commita mijenja njegov identifikator, a time i identifikatore svih njegovih potomaka. Tko zna identifikator zadnjeg commita, može otkriti svaku izmjenu povijesti. Sažetak pritom ne sprječava izmjenu, nego je čini vidljivom.
+
+Druga posljedica je da postojećem commitu ne možemo promijeniti roditelja. Roditelj je dio zapisa, pa s drugim roditeljem nastaje novi commit s novim identifikatorom.
