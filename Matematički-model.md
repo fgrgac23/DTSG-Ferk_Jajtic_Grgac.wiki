@@ -1,14 +1,14 @@
-# Reprezentacija Git repozitorija grafom
+# 1. Reprezentacija Git repozitorija grafom
 Git repozitorij modeliramo kao usmjereni graf: G = (V,E) pri čemu je V skup svih commitova u repozitoriju, a E je skup svih usmjerenih bridova koji su u odnosima roditelja i djeteta između commitova.
 
 Svaki commit je snimka projekta u određenom trenutku razvoja.  
 
-## Roditelji
+## 1.1 Roditelji
 Za svaki commit a ∈ V definaramo skup njegovih roditelja: P(a) = { u ∈ V | (u,a) ∈ E}. Bridovi su usmjereni od roditelja prema djetetu, zbog toga u prethodnoj definiciji imamo (u,a) ∈ E, u je dijete od a. Ovakva orijentacija olakšava prikaz razvoja projekta jer bridovi pokazuju smjer napredovanja povijesti.
 
 Ukoliko commit ima 0 roditelja onda je on korijenski commit. Commit s 1 roditeljem je standardni (obični) commit. Commit s 2 ili više roditelja se naziva merge commit.
 
-## Vrsta grafa
+## 1.2 Vrsta grafa
 Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To znači da ne postoji put koji iz nekog commita vodi natrag do njega samoga.
 
 ∀v∈V:(v,v)∉E+
@@ -18,3 +18,22 @@ Graf mora biti **aciklički**, odnosno ne smije sadržavati usmjereni ciklus. To
 pri čemu je E+ tranzitivno zatvorenje relacije bridova.
 
 Zato Git povijest možemo modelirati kao **DAG** **(Directed Acyclic Graph)**.
+
+# 2. Relacija predaka
+
+Na grafu definiramo relaciju predaka. Kažemo da je commit x predak commita y ako **postoji usmjereni put** od x do y. Relaciju označavamo s x⪯y, što znači da je x predak ili jednak commitu y.
+
+## 2.1 Svojstva relacije
+1) Refleksivnost
+Svaki commit je sam sebi predak: x⪯x
+
+2) Antisimetričnost
+Ako je x predak od y, a y predak od x onda vrijedi x = y. Razlog tome je da graf nema cikluse.
+
+3) Tranzitivnost
+Ako je x predak od y,  y predak od  z, onda je x predak od z. 
+(a⪯b)∧(b⪯c)⇒a⪯c
+ 
+Relacija predaka zadovoljava refleksivnost, antisimetričnost i tranzitivnost pa je stoga to relacija parcijalnog uređaja.
+
+
