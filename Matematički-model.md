@@ -1,5 +1,5 @@
 # Reprezentacija Git repozitorija grafom
-Git repozitorij modeliramo kao usmjereni graf: G = (V,E) pri čemu je V skup svih coomitova u repozitoriju, a E je skup svih usmjerenih bridova koji su u odnosima roditelja i djeteta između commitova.
+Git repozitorij modeliramo kao usmjereni graf: G = (V,E) pri čemu je V skup svih commitova u repozitoriju, a E je skup svih usmjerenih bridova koji su u odnosima roditelja i djeteta između commitova.
 
 Svaki commit je snimka projekta u određenom trenutku razvoja.  
 
