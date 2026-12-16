@@ -56,3 +56,19 @@ gdje v≺w znači da je v strogi predak od w.
  
 To su maksimalni elementi skupa zajedničkih predaka s obzirom na relaciju ⪯. U prethodnom primjeru je{CA}(C, D) = {A, B} i i MB(C, D) ={B}.
 
+# 5. Kriptografski model
+## 5.1 Hash funkcija
+
+Git svakom objektu daje ime na temelju njegova kriptografskog sažetka, odnosno hasha. Hash funkcija preslikava niz bitova proizvoljne duljine u niz fiksne duljine n: H : {0,1}* -> {0,1}^n
+
+Koristit ćemo SHA-1. Neka od važnih svojstava funkcije H su: 
+1) Determinističnost (isti ulaz uvijek daje isti sažetak)
+2) Jednosmjernost (iz sažetka nije moguće pronaći ulaz)
+3) Otpornost na kolizije (nije moguće da dva različita ulaza daju isti sažetak)
+
+5.2 Git objekti
+Git objekti su blob, tree, commit i tag. Blob predstavlja sadržaj jedne datoteke. Tree je popis datoteka i poddirektorija. Sadrži ime, način pristupa i identifikator bloba ili treea. Commit sadrži identifikator treea, identifikatori roditelja, autora, committer i poruku. Sadržaj taga je identifikator označenog objekta (najčešće commita), autor oznake i poruka.
+
+Identifikator objekta o je sažetak njegova zapisa koji osim sadržaja uključuje vrstu i duljinu objekta:
+
+ id(o) = H(zapis(o))
