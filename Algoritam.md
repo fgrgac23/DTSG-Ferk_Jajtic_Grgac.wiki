@@ -51,3 +51,51 @@ funkcija MERGE_BASE(G, a, b):
             dodaj p u N
     vrati CA \ N
 ```
+
+## Primjer
+
+Primjer `criss-cross`, tražimo $\mathrm{MB}(P, Q)$:
+
+```mermaid
+graph RL
+    X --> K
+    Y --> K
+    P --> X
+    P --> Y
+    Q --> Y
+    Q --> X
+```
+
+| Korak | Rezultat |
+| --- | --- |
+| 1. preci od P | {P, X, Y, K} |
+| 2. preci od Q | {Q, Y, X, K} |
+| 3. presjek CA | {X, Y, K} |
+| 4. roditelji N | {K} (roditelj od X i od Y) |
+| 5. CA \ N | **{X, Y}** |
+
+Dobivamo dva merge-basea, što potvrđuje i naredba `git merge-base --all P Q`.
+
+## Ispravnost
+
+**Teorem.** Algoritam uvijek završava i vraća točno skup $\mathrm{MB}(a, b)$.
+
+*Dokaz.* Svaki se vrh u red dodaje najviše jednom, a graf je konačan, pa BFS završava. BFS iz $x$ posjećuje točno vrhove do kojih postoji put iz $x$, a to je po definiciji skup $\mathrm{Anc}(x)$. Korak 3 zato daje $\mathrm{CA}(a, b)$. Po lemi se u koracima 4 i 5 uklanjaju točno elementi koji nisu maksimalni, pa ostaje $\mathrm{MB}(a, b)$. ∎
+
+Ako commitovi nemaju zajedničkog pretka, presjek je prazan i algoritam vraća prazan skup.
+
+## Složenost
+
+Neka je $n$ broj commitova, a $m$ broj bridova.
+
+| Korak | Vrijeme |
+| --- | --- |
+| Dva BFS-a | O(n + m) |
+| Presjek | O(n) |
+| Skupljanje roditelja | O(n + m) |
+| Razlika skupova | O(n) |
+| **Ukupno** | **O(n + m)** |
+
+Vrijeme za operacije nad skupovima je očekivano, uz hash tablice. Memorijska složenost je O(n), uz sam graf koji zauzima O(n + m).
+
+Git koristi srodan postupak: iz oba commita obilazi graf istodobno, od novijih commitova prema starijima, i staje čim daljnji obilazak ne može promijeniti rezultat. Zato najčešće ne mora obići cijelu povijest. Naša je inačica jednostavnija i lakše ju je dokazati, a u najgorem slučaju obilazi sve pretke.
