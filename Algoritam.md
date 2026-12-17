@@ -20,3 +20,34 @@ Izravno po definiciji trebalo bi usporediti svaki par zajedničkih predaka, što
 (⇒) Ako $c$ nije maksimalan, postoji $d \in \mathrm{CA}(a, b)$, $d \neq c$, takav da je $c \preceq d$. Zato postoji put od $d$ do $c$ duljine barem 1. Neka je $e$ predzadnji vrh tog puta. Tada je $c$ roditelj od $e$. Kako je $e \preceq d$, a $d$ je predak i od $a$ i od $b$, po tranzitivnosti je i $e \in \mathrm{CA}(a, b)$. ∎
 
 Merge-base su dakle zajednički preci koji nisu roditelji nijednog drugog zajedničkog pretka.
+
+## Koraci
+
+1. Pretraživanjem u širinu (BFS) iz $a$ odrediti $\mathrm{Anc}(a)$.
+2. Pretraživanjem u širinu iz $b$ odrediti $\mathrm{Anc}(b)$.
+3. Izračunati presjek $\mathrm{CA} = \mathrm{Anc}(a) \cap \mathrm{Anc}(b)$.
+4. Skupiti sve roditelje elemenata iz $\mathrm{CA}$ u skup $N$.
+5. Vratiti $\mathrm{CA} \setminus N$.
+
+## Pseudokod
+
+```text
+funkcija PRECI(G, x):
+    posjećeni ← {x}
+    red ← [x]
+    dok red nije prazan:
+        u ← ukloni prvi element iz reda
+        za svakog roditelja v od u:
+            ako v nije u posjećeni:
+                dodaj v u posjećeni
+                dodaj v na kraj reda
+    vrati posjećeni
+
+funkcija MERGE_BASE(G, a, b):
+    CA ← PRECI(G, a) ∩ PRECI(G, b)
+    N ← ∅
+    za svaki c iz CA:
+        za svakog roditelja p od c:
+            dodaj p u N
+    vrati CA \ N
+```
